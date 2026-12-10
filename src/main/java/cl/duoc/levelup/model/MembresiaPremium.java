@@ -1,0 +1,49 @@
+package cl.duoc.levelup.model;
+
+import java.time.LocalDate;
+
+public class MembresiaPremium extends Membresia implements Activable{
+    private boolean entrenadorPersonal;
+    private int clasesGrupales;
+
+    public MembresiaPremium() {
+    }
+
+    public MembresiaPremium(String codigo, LocalDate fechaInicio, int duracionMeses, double valorBase, String estado, boolean entrenadorPersonal, int clasesGrupales) {
+        super(codigo, fechaInicio, duracionMeses, valorBase, estado);
+        this.entrenadorPersonal = entrenadorPersonal;
+        setClasesGrupales(clasesGrupales);
+    }
+
+    public boolean isEntrenadorPersonal() {
+        return entrenadorPersonal;
+    }
+
+    public void setEntrenadorPersonal(boolean entrenadorPersonal) {
+        this.entrenadorPersonal = entrenadorPersonal;
+    }
+
+    public int getClasesGrupales() {
+        return clasesGrupales;
+    }
+
+    public void setClasesGrupales(int clasesGrupales) {
+        if (clasesGrupales<0 || clasesGrupales>7){
+            throw new IllegalArgumentException("ERROR: Las clases grupales deben tener una cantidad entre 0 y 7 días.");
+        }
+        this.clasesGrupales = clasesGrupales;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "MembresiaPremium{" +
+                "entrenadorPersonal=" + entrenadorPersonal +
+                ", clasesGrupales=" + clasesGrupales +
+                '}';
+    }
+
+    @Override
+    public boolean activarMembresia() {
+        return false;
+    }
+}
