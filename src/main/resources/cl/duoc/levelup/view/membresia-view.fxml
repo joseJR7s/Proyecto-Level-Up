@@ -1,16 +1,320 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.levelup.controller.HelloController">
+<BorderPane prefHeight="660.0" prefWidth="1020.0" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.levelup.controller.MembresiaController">
+
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+
+
+    <top>
+
+        <VBox spacing="6.0" style="-fx-background-color: #1e293b; -fx-background-radius: 8; -fx-padding: 14 18;" BorderPane.alignment="CENTER">
+
+            <children>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                    <children>
+
+                        <Label fx:id="labelTitulo" style="-fx-text-fill: #38bdf8; -fx-font-size: 20px; -fx-font-weight: bold;" text="LEVELUP" />
+
+                        <Label style="-fx-text-fill: #e2e8f0; -fx-font-size: 15px;" text="| Sistema de Gestión de Membresías" />
+
+                    </children>
+
+                </HBox>
+
+                <Label fx:id="labelMensaje" style="-fx-text-fill: #93c5fd; -fx-font-size: 12px; -fx-font-weight: bold;" text="Listo para operar" />
+
+            </children>
+
+            <BorderPane.margin>
+
+                <Insets bottom="12.0" />
+
+            </BorderPane.margin>
+
+        </VBox>
+
+    </top>
+
+
+
+    <left>
+
+        <VBox prefWidth="390.0" spacing="10.0" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #dbe2ea; -fx-border-radius: 8; -fx-padding: 14;" BorderPane.alignment="CENTER">
+
+            <BorderPane.margin>
+
+                <Insets right="12.0" />
+
+            </BorderPane.margin>
+
+            <children>
+
+                <Label style="-fx-text-fill: #0f172a; -fx-font-size: 12px; -fx-font-weight: bold;" text="DATOS DEL SOCIO" />
+
+                <GridPane hgap="8.0" vgap="7.0">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints prefWidth="120.0" />
+
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="220.0" />
+
+                    </columnConstraints>
+
+                    <rowConstraints>
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                    </rowConstraints>
+
+                    <children>
+
+                        <Label fx:id="labelRut" style="-fx-text-fill: #334155;" text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                        <TextField fx:id="textFieldRut" promptText="Ej: 12345678" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+
+
+                        <Label fx:id="labelNombre" style="-fx-text-fill: #334155;" text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                        <TextField fx:id="textFieldNombre" promptText="Nombre del socio" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+
+
+                        <Label fx:id="labelApellido" style="-fx-text-fill: #334155;" text="Apellido" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                        <TextField fx:id="textFieldApellido" promptText="Apellido del socio" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+
+
+                        <Label fx:id="labelTelefono" style="-fx-text-fill: #334155;" text="Teléfono" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                        <TextField fx:id="textFieldTelefono" promptText="Ej: 987654321" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    </children>
+
+                </GridPane>
+
+
+
+                <Separator />
+
+                <Label style="-fx-text-fill: #0f172a; -fx-font-size: 12px; -fx-font-weight: bold;" text="DATOS DE LA MEMBRESÍA" />
+
+
+
+                <GridPane hgap="8.0" vgap="7.0">
+
+                    <columnConstraints>
+
+                        <ColumnConstraints prefWidth="145.0" />
+
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="195.0" />
+
+                    </columnConstraints>
+
+                    <rowConstraints>
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                        <RowConstraints />
+
+                    </rowConstraints>
+
+                    <children>
+
+                        <Label fx:id="labelCodigo" style="-fx-text-fill: #334155;" text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                        <TextField fx:id="textFieldCodigo" promptText="Ej: MEM-001" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+
+
+                        <Label fx:id="labelFechaInicio" style="-fx-text-fill: #334155;" text="Fecha inicio" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                        <DatePicker fx:id="datePickerFechaInicio" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+
+
+                        <Label fx:id="labelTipoPlan" style="-fx-text-fill: #334155;" text="Tipo de plan" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                        <ComboBox fx:id="comboBoxTipoPlan" maxWidth="Infinity" promptText="Seleccionar plan" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+
+
+                        <Label fx:id="labelDuracion" style="-fx-text-fill: #334155;" text="Duración (meses)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                        <Spinner fx:id="spinnerDuracion" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+
+
+                        <Label fx:id="labelEstado" style="-fx-text-fill: #334155;" text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+
+                        <ComboBox fx:id="comboBoxEstado" maxWidth="Infinity" promptText="Seleccionar estado" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+
+
+                        <Label fx:id="labelDiasAsistenciaSemana" style="-fx-text-fill: #334155;" text="Días / semana" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+
+                        <TextField fx:id="textFieldDiasAsistencia" promptText="Plan Básica (1-7)" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+
+
+                        <Label fx:id="labelHorario" style="-fx-text-fill: #334155;" text="Horario" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+
+                        <ComboBox fx:id="comboBoxHorario" maxWidth="Infinity" promptText="Plan Básica" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+
+
+                        <Label fx:id="labelClasesGrupalesSemana" style="-fx-text-fill: #334155;" text="Clases / semana" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+
+                        <TextField fx:id="textFieldClasesGrupales" promptText="Plan Premium" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4;" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+
+
+                        <Label fx:id="labelEntrenadorPersonal" style="-fx-text-fill: #334155;" text="Entrenador personal" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+
+                        <ComboBox fx:id="comboBoxEntrenadorPersonal" maxWidth="Infinity" promptText="Plan Premium" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                    </children>
+
+                </GridPane>
+
+
+
+                <HBox spacing="8.0" style="-fx-padding: 6 0 0 0;">
+
+                    <children>
+
+                        <Button fx:id="buttonAgendar" maxWidth="Infinity" onAction="#agendarMembresia" style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Agendar" HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="buttonModificar" maxWidth="Infinity" onAction="#modificarMembresia" style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Modificar" HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="buttonBuscar" maxWidth="Infinity" onAction="#buscarMembresia" style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Buscar" HBox.hgrow="ALWAYS" />
+
+                    </children>
+
+                </HBox>
+
+
+
+                <HBox spacing="8.0">
+
+                    <children>
+
+                        <Button fx:id="buttonEliminar" maxWidth="Infinity" onAction="#eliminarMembresia" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Eliminar" HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="buttonListarTodo" maxWidth="Infinity" onAction="#listarTodo" style="-fx-background-color: #0f766e; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Listar Todo" HBox.hgrow="ALWAYS" />
+
+                        <Button fx:id="buttonLimpiar" maxWidth="Infinity" onAction="#limpiar" style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-background-radius: 5;" text="Limpiar" HBox.hgrow="ALWAYS" />
+
+                    </children>
+
+                </HBox>
+
+            </children>
+
+        </VBox>
+
+    </left>
+
+
+
+    <center>
+
+        <VBox spacing="8.0" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-color: #dbe2ea; -fx-border-radius: 8; -fx-padding: 14;" BorderPane.alignment="CENTER">
+
+            <children>
+
+                <Label style="-fx-text-fill: #0f172a; -fx-font-size: 12px; -fx-font-weight: bold;" text="REGISTRO DE MEMBRESÍAS" />
+
+                <TableView fx:id="tableViewmembresias" style="-fx-border-color: #e2e8f0; -fx-border-radius: 4;" VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="tableColumnCodigo" prefWidth="95.0" text="Código" />
+
+                        <TableColumn fx:id="tableColumnTipo" prefWidth="95.0" text="Tipo" />
+
+                        <TableColumn fx:id="tableColumnMeses" prefWidth="75.0" text="Meses" />
+
+                        <TableColumn fx:id="tableColumnEstado" prefWidth="95.0" text="Estado" />
+
+                        <TableColumn fx:id="tableColumnFechaInicio" prefWidth="115.0" text="Fecha Inicio" />
+
+                        <TableColumn fx:id="tableColumnCostoTotal" prefWidth="115.0" text="Costo Total" />
+
+                    </columns>
+
+                </TableView>
+
+            </children>
+
+        </VBox>
+
+    </center>
+
+    <right>
+
+        <SplitPane prefHeight="160.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+
+            <items>
+
+                <AnchorPane fx:id="anchoPaneCarteles" minHeight="0.0" minWidth="0.0" prefHeight="597.0" prefWidth="177.0">
+
+                    <children>
+
+                        <ImageView fx:id="imageViewInscribete" fitHeight="455.0" fitWidth="215.0" layoutX="-18.0" pickOnBounds="true" preserveRatio="true" />
+
+                        <ImageView fx:id="imageViewInscribete" fitHeight="292.0" fitWidth="200.0" layoutX="2.0" layoutY="321.0" pickOnBounds="true" preserveRatio="true">
+
+                            <image>
+
+                                <Image url="@Llama%20y%20reserva%20tu%20cupo%20en%20el%20gym.png" />
+
+                            </image>
+
+                        </ImageView>
+
+                    </children>
+
+                </AnchorPane>
+
+            </items>
+
+        </SplitPane>
+
+    </right>
+
+</BorderPane>

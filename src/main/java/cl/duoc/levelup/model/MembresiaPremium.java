@@ -43,7 +43,25 @@ public class MembresiaPremium extends Membresia implements Activable{
     }
 
     @Override
+    public double calcularCostoMembresia() {
+        double mensualidad = 35000;
+        double recargoMesExtra = 8000;
+        int mesesExtras = 0;
+        if (super.getDuracionMeses()>1){
+            mesesExtras = super.getDuracionMeses() -1;
+        }
+
+        return (mensualidad * super.getDuracionMeses()) + (recargoMesExtra * mesesExtras);
+    }
+
+
+
+    @Override
     public boolean activarMembresia() {
+        if(getEstado().equalsIgnoreCase("Pendiente")){
+            this.setEstado("Activa");
+            return  true;
+        }
         return false;
     }
 }

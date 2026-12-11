@@ -2,7 +2,7 @@ package cl.duoc.levelup.model;
 
 import java.time.LocalDate;
 
-public class Membresia {
+public abstract class Membresia {
     private String codigo;
     private LocalDate fechaInicio;
     private int duracionMeses;
@@ -25,8 +25,8 @@ public class Membresia {
     }
 
     public void setCodigo(String codigo) {
-        if(codigo == null || codigo.isBlank() || codigo.length()!=7 ){
-            throw new IllegalArgumentException("ERROR: El código debe contener exactamente 7 caracteres.");
+        if(codigo == null || codigo.trim().isBlank() || codigo.length()!=7 || !codigo.startsWith("M")){
+            throw new IllegalArgumentException("ERROR: El código debe contener exactamente 7 caracteres y comenzar con M (ej:M123456).");
         }
         this.codigo = codigo;
     }
@@ -48,8 +48,8 @@ public class Membresia {
     }
 
     public void setDuracionMeses(int duracionMeses) {
-        if(duracionMeses<=0){
-            throw new IllegalArgumentException("ERROR: La duración en meses debe ser un valor mayor que 0.");
+        if(duracionMeses<=0 || duracionMeses>12){
+            throw new IllegalArgumentException("ERROR: La duración en meses debe ser un valor mayor que 0 y menor o igual a 12.");
         }
         this.duracionMeses = duracionMeses;
     }
@@ -59,8 +59,8 @@ public class Membresia {
     }
 
     public void setValorBase(double valorBase) {
-        if(valorBase<=0){
-            throw new IllegalArgumentException("ERROR: El valor base no puede ser negativo y tiene que ser mayor que 0.");
+        if(valorBase<0){
+            throw new IllegalArgumentException("ERROR: El valor base no puede ser negativo.");
 
         }
         this.valorBase = valorBase;
@@ -71,7 +71,7 @@ public class Membresia {
     }
 
     public void setEstado(String estado) {
-        if(estado==null || estado.isBlank() || !estado.equalsIgnoreCase("Pendiente")&&!estado.equalsIgnoreCase("Activa")&&!estado.equalsIgnoreCase("Vencida")){
+        if(estado==null || estado.trim().isBlank() || !estado.equalsIgnoreCase("Pendiente")&&!estado.equalsIgnoreCase("Activa")&&!estado.equalsIgnoreCase("Vencida")){
             throw new IllegalArgumentException("ERROR: El estado solo puede contener los valores Pendiente, Activa o Vencida.");
         }
         this.estado = estado;
@@ -88,4 +88,18 @@ public class Membresia {
                 ", estado='" + estado + '\'' +
                 '}';
     }
+
+    public abstract double calcularCostoMembresia();
+
+
+    public double calcularCostoTotal(boolean aplicarDescuentoPorCantidad){
+        double costoBaseCalculado = calcularCostoMembresia();
+        if(aplicarDescuentoPorCantidad){
+            return costoBaseCalculado * 0.90;
+        }
+        return costoBaseCalculado;
+
+    }
+
+
 }

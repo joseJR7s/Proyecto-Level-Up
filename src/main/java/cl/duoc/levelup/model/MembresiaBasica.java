@@ -31,7 +31,7 @@ public class MembresiaBasica extends Membresia implements Activable{
     }
 
     public void setHorarioAcceso(String horarioAcceso) {
-        if(horarioAcceso== null || !horarioAcceso.equalsIgnoreCase("Mañana") && !horarioAcceso.equalsIgnoreCase("tarde")&& !horarioAcceso.equalsIgnoreCase("noche")){
+        if(horarioAcceso== null || horarioAcceso.trim().isBlank() || !horarioAcceso.equalsIgnoreCase("Mañana") && !horarioAcceso.equalsIgnoreCase("tarde")&& !horarioAcceso.equalsIgnoreCase("noche")){
             throw new IllegalArgumentException("ERROR: El horario de acceso no puede quedar nulo y solo pueden contener los valores mañana, tarde o noche.");
         }
         this.horarioAcceso = horarioAcceso;
@@ -46,7 +46,23 @@ public class MembresiaBasica extends Membresia implements Activable{
     }
 
     @Override
+    public double calcularCostoMembresia() {
+        double mensualidad = 20000;
+        double recargoMesExtra = 5000;
+        int mesesExtras = 0;
+        if (super.getDuracionMeses()>1){
+            mesesExtras = super.getDuracionMeses() -1;
+        }
+
+        return (mensualidad * super.getDuracionMeses()) + (recargoMesExtra * mesesExtras);
+    }
+
+    @Override
     public boolean activarMembresia() {
+        if(getEstado().equalsIgnoreCase("Pendiente")){
+            this.setEstado("Activa");
+            return  true;
+        }
         return false;
     }
 }
