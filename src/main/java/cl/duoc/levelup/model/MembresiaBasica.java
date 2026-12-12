@@ -21,7 +21,7 @@ public class MembresiaBasica extends Membresia implements Activable{
 
     public void setDiasAsistencia(int diasAsistencia) {
         if(diasAsistencia<=0 || diasAsistencia>=5){
-            throw new IllegalArgumentException("ERROR: Los días de asistencias semanales deben ser de 1 a 4 días.");
+            throw new IllegalArgumentException("ERROR: Los días de asistencias semanales deben ser de 0 a 4 días.");
         }
         this.diasAsistencia = diasAsistencia;
     }
