@@ -8,6 +8,7 @@ public abstract class Membresia {
     private int duracionMeses;
     private double valorBase;
     private String estado;
+    private Socio socio;
 
     protected Membresia() {
     }
@@ -18,6 +19,14 @@ public abstract class Membresia {
         setDuracionMeses(duracionMeses);
         setValorBase(valorBase);
         setEstado(estado);
+    }
+
+    public Socio getSocio() {
+        return socio;
+    }
+
+    public void setSocio(Socio socio) {
+        this.socio = socio;
     }
 
     public String getCodigo() {
@@ -87,6 +96,51 @@ public abstract class Membresia {
                 ", valorBase=" + valorBase +
                 ", estado='" + estado + '\'' +
                 '}';
+    }
+
+    public abstract String getTipo();
+
+    public String getRut() {
+        if (socio == null) {
+            return "-";
+        }
+        return String.valueOf(socio.getRut());
+    }
+
+    public String getNombre() {
+        if (socio == null) {
+            return "-";
+        }
+        return socio.getNombre();
+    }
+
+    public String getApellido() {
+        if (socio == null) {
+            return "-";
+        }
+        return socio.getApellido();
+    }
+
+    public String getTelefono() {
+        if (socio == null) {
+            return "-";
+        }
+        return String.valueOf(socio.getTelefono());
+    }
+
+    public abstract String getDias();
+    public abstract String getHorario();
+    public abstract String getEntrenador();
+    public abstract String getClases();
+
+    public String getCostoTotal() {
+        double costo;
+        if (socio != null) {
+            costo = socio.calcularCostoMembresiaSocio(this);
+        } else {
+            costo = calcularCostoTotal(false);
+        }
+        return "$" + costo;
     }
 
     public abstract double calcularCostoMembresia();

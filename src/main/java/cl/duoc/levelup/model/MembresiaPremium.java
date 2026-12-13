@@ -35,6 +35,34 @@ public class MembresiaPremium extends Membresia implements Activable{
     }
 
     @Override
+    public String getTipo() {
+        return "PREMIUM";
+    }
+
+    @Override
+    public String getEntrenador() {
+        if (entrenadorPersonal) {
+            return "Sí";
+        }
+        return "No";
+    }
+
+    @Override
+    public String getClases() {
+        return String.valueOf(clasesGrupales);
+    }
+
+    @Override
+    public String getDias() {
+        return "-";
+    }
+
+    @Override
+    public String getHorario() {
+        return "-";
+    }
+
+    @Override
     public String toString() {
         return super.toString() + "MembresiaPremium{" +
                 "entrenadorPersonal=" + entrenadorPersonal +

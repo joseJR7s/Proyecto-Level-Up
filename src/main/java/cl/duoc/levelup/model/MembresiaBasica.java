@@ -38,6 +38,31 @@ public class MembresiaBasica extends Membresia implements Activable{
     }
 
     @Override
+    public String getTipo() {
+        return "BASICA";
+    }
+
+    @Override
+    public String getDias() {
+        return String.valueOf(diasAsistencia);
+    }
+
+    @Override
+    public String getHorario() {
+        return horarioAcceso;
+    }
+
+    @Override
+    public String getEntrenador() {
+        return "-";
+    }
+
+    @Override
+    public String getClases() {
+        return "-";
+    }
+
+    @Override
     public String toString() {
         return super.toString() + "MembresiaBasica{" +
                 "diasAsistencia=" + diasAsistencia +
