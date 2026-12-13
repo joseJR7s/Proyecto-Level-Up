@@ -162,7 +162,7 @@
             </effect>
             <children>
                 <Label text="Registro de membresías" style="-fx-border-color: #ff5a1f; -fx-border-width: 0 0 0 3; -fx-padding: 0 0 0 9; -fx-text-fill: #f2efe9; -fx-font-size: 14px; -fx-font-weight: bold;" />
-                <TableView fx:id="tableViewmembresias" VBox.vgrow="ALWAYS" style="-fx-base: #23262e; -fx-control-inner-background: #1a1d23; -fx-control-inner-background-alt: #1f2229; -fx-background-color: #1a1d23; -fx-table-cell-border-color: #2c313b; -fx-border-color: #3a3f4b; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-base-color: #f2efe9; -fx-selection-bar: #ff5a1f; -fx-selection-bar-non-focused: #7a3b25;">
+                <TableView fx:id="tableViewmembresias" onMouseClicked="#seleccionarMembresia" VBox.vgrow="ALWAYS" style="-fx-base: #23262e; -fx-control-inner-background: #1a1d23; -fx-control-inner-background-alt: #1f2229; -fx-background-color: #1a1d23; -fx-table-cell-border-color: #2c313b; -fx-border-color: #3a3f4b; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-base-color: #f2efe9; -fx-selection-bar: #ff5a1f; -fx-selection-bar-non-focused: #7a3b25;">
                     <placeholder>
                         <Label text="Aún no hay membresías. Agenda una o usa Listar todo." style="-fx-text-fill: #9aa0ac; -fx-font-size: 13px;" />
                     </placeholder>

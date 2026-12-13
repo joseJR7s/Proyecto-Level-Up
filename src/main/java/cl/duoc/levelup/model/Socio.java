@@ -89,8 +89,8 @@ public class Socio {
     }
 
     public double calcularCostoMembresiaSocio(Membresia membresia){
-        if (membresia == null || !membresias.contains(membresia)){
-            throw new IllegalArgumentException("ERROR: La membresía no pertenece a este socio");
+        if (membresia == null || !membresias.contains(membresia)){ //Comando para asegurar que la membresia este en la lista del del socio
+            throw new IllegalArgumentException("ERROR: La membresía no pertenece a este socio");//Asegurando el descuento por cantidad para que se aplique a las membresias que le pertenecen
         }
         return membresia.calcularCostoTotal(cuentaConDescuentoCantidad());
     }
