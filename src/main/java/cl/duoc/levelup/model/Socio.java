@@ -95,12 +95,5 @@ public class Socio {
         return membresia.calcularCostoTotal(cuentaConDescuentoCantidad());
     }
 
-    public double calcularCostoTotalMembresias(){
-        boolean aplicaDescuento = cuentaConDescuentoCantidad();
-        double total = 0;
-        for (Membresia m: membresias){
-            total += m.calcularCostoTotal(aplicaDescuento);
-        }
-        return total;
-    }
+
 }
