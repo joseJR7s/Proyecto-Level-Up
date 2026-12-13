@@ -167,7 +167,7 @@ public class MembresiaRepository {
                     }
 
                     m.setSocio(s);
-                    s.getMembresias().add(m);   // Asi funciona el descuento por 3 o más mebresias
+                    s.getMembresias().add(m);   // Asi funciona el descuento por 3 o más mebresias segun el requisito de negocio
                     membresias.add(m);
                 } catch (Exception ex) {
                     System.err.println(ex.getMessage());

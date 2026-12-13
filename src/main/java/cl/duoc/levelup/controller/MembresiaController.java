@@ -16,6 +16,10 @@ import java.util.ArrayList;
 
 public class MembresiaController {
     @FXML
+    private ComboBox<String> comboBoxFiltroTipo;
+    @FXML
+    private TextField textFieldBuscar;
+    @FXML
     private Button buttonLimpiar;
     @FXML
     private CheckBox checkBoxEntrenadorPersonal;
@@ -116,6 +120,11 @@ public class MembresiaController {
 
     private final MembresiaRepository repositorio = new MembresiaRepository();
 
+    // listaMembresias guarda TODAS las  lista Visibles, es la que muestra la tabla (ya filtrada)
+    private final ObservableList<Membresia> listaMembresias = FXCollections.observableArrayList();
+    private final ObservableList<Membresia> listaVisible = FXCollections.observableArrayList();
+
+
 
     @FXML
     private void initialize() {
@@ -123,6 +132,9 @@ public class MembresiaController {
         comboBoxTipoPlan.getItems().addAll("BASICA", "PREMIUM");
         comboBoxEstado.getItems().addAll("Pendiente", "Activa", "Vencida");
         comboBoxHorario.getItems().addAll("Mañana", "Tarde", "Noche");
+
+        comboBoxFiltroTipo.getItems().addAll("Todos", "BASICA", "PREMIUM");
+        comboBoxFiltroTipo.setValue("Todos");
 
         deshabilitarCamposEspeciales();
         buttonModificar.setDisable(true);
@@ -141,6 +153,8 @@ public class MembresiaController {
                 deshabilitarCamposEspeciales();
             }
         });
+        cargarColumasDeTabla();
+        tableViewmembresias.setItems(listaVisible);
         cargarTabla();
     }
 
@@ -153,6 +167,39 @@ public class MembresiaController {
         }
     }
 
+
+
+    // Deja en listaVisible solo las membresías que cumplen el tipo Y el texto
+    private void aplicarFiltro() {
+        String tipo = comboBoxFiltroTipo.getValue();
+        String texto = textFieldBuscar.getText().trim().toLowerCase();
+
+        listaVisible.clear();
+        for (Membresia m : listaMembresias) {
+            boolean coincideTipo = false;
+            if (tipo == null || tipo.equals("Todos") || tipo.equals(m.getTipo())) {
+                coincideTipo = true;
+            }
+
+            boolean coincideTexto = false;
+            if (texto.isEmpty()) {
+                coincideTexto = true;
+            } else if (m.getCodigo().toLowerCase().contains(texto)) {
+                coincideTexto = true;
+            } else if (m.getRut().toLowerCase().contains(texto)) {
+                coincideTexto = true;
+            } else if (m.getNombre().toLowerCase().contains(texto)) {
+                coincideTexto = true;
+            } else if (m.getApellido().toLowerCase().contains(texto)) {
+                coincideTexto = true;
+            }
+
+            if (coincideTipo && coincideTexto) {
+                listaVisible.add(m);
+            }
+        }
+    }
+
     @FXML
     public void mostrarMensaje(String mensaje) {
         if (labelMensaje != null) {
@@ -160,36 +207,9 @@ public class MembresiaController {
         }
     }
 
-    @FXML
-    public void limpiarFormulario() {
-        textFieldRut.clear();
-        textFieldNombre.clear();
-        textFieldApellido.clear();
-        textFieldTelefono.clear();
-
-        textFieldCodigo.clear();
-        datePickerFechaInicio.setValue(null);
-        comboBoxTipoPlan.getSelectionModel().clearSelection();
-        spinnerDuracion.getValueFactory().setValue(1);
-        comboBoxEstado.getSelectionModel().clearSelection();
-
-        textFieldDiasAsistencia.clear();
-        comboBoxHorario.getSelectionModel().clearSelection();
-        textFieldClasesGrupales.clear();
-        checkBoxEntrenadorPersonal.setSelected(false);
-        textFieldCodigo.setDisable(false);
-        textFieldRut.setDisable(false);
-
-        deshabilitarCamposEspeciales();
-        buttonAgendar.setDisable(false);
-        buttonModificar.setDisable(true);
-        tableViewmembresias.getSelectionModel().clearSelection();
-        labelMensaje.setText("");
-        textFieldRut.requestFocus(); //Este comando sirve para que el usuario pueda escribir ahí en el texfield de rut sin hacer clic.
-    }
 
     @FXML
-    public void cargarTabla() {
+    public void cargarColumasDeTabla() {
         // Cada columna busca el getter en Membresia (o en su hija Básica/Premium)
         tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
@@ -206,11 +226,12 @@ public class MembresiaController {
         tableColumnNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         tableColumnApellido.setCellValueFactory(new PropertyValueFactory<>("apellido"));
         tableColumnTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
-
+    }
+    public void cargarTabla(){
         try {
-            ObservableList<Membresia> data = FXCollections.observableArrayList(repositorio.obtenerMembresias());
-            tableViewmembresias.setItems(data);
-            mostrarMensaje("Total de membresías: " + data.size());
+            listaMembresias.setAll(repositorio.obtenerMembresias());
+            aplicarFiltro();
+            mostrarMensaje("Total de membresías: " + listaMembresias.size());
         } catch (Exception ex) {
             mostrarMensaje(ex.getMessage());
         }
@@ -249,56 +270,10 @@ public class MembresiaController {
     }
 
     @FXML
-    private boolean validarCampos() {
-        if (textFieldRut.getText().isBlank()) {
-            labelMensaje.setText("Ingrese el RUT.");
-            return false;
-        }
-        if (textFieldNombre.getText().isBlank()) {
-            labelMensaje.setText("Ingrese el nombre.");
-            return false;
-        }
-        if (textFieldApellido.getText().isBlank()) {
-            labelMensaje.setText("Ingrese el apellido.");
-            return false;
-        }
-        if (textFieldTelefono.getText().isBlank()) {
-            labelMensaje.setText("Ingrese el teléfono.");
-            return false;
-        }
-        if (textFieldCodigo.getText().isBlank()) {
-            labelMensaje.setText("Ingrese el código de la membresía.");
-            return false;
-        }
-        if (datePickerFechaInicio.getValue() == null) {
-            labelMensaje.setText("Seleccione la fecha de inicio.");
-            return false;
-        }
-        if (comboBoxTipoPlan.getValue() == null) {
-            labelMensaje.setText("Seleccione el tipo de plan.");
-            return false;
-        }
-        if (comboBoxEstado.getValue() == null) {
-            labelMensaje.setText("Seleccione el estado.");
-            return false;
-        }
-        if ("BASICA".equals(comboBoxTipoPlan.getValue())) {
-            if (textFieldDiasAsistencia.getText().isBlank()) {
-                labelMensaje.setText("Ingrese los días de asistencia por semana.");
-                return false;
-            }
-            if (comboBoxHorario.getValue() == null) {
-                labelMensaje.setText("Seleccione el horario de acceso.");
-                return false;
-            }
-        } else if ("PREMIUM".equals(comboBoxTipoPlan.getValue())) {
-            if (textFieldClasesGrupales.getText().isBlank()) {
-                labelMensaje.setText("Ingrese las clases grupales por semana.");
-                return false;
-            }
-        }
-        return true;
+    protected void filtrar() {
+        aplicarFiltro();
     }
+
 
     @FXML
     private void cargarFormulario(Membresia m) {
@@ -446,6 +421,9 @@ public class MembresiaController {
                 mostrarMensaje("MEMBRESÍA NO EXISTE");
                 return;
             }
+            comboBoxFiltroTipo.setValue("Todos");
+            textFieldBuscar.clear();
+            aplicarFiltro();
             tableViewmembresias.getSelectionModel().select(encontrada); //Select para marcar la membresia encontrada
             tableViewmembresias.scrollTo(encontrada); //Este comando sirve para que la tabla se desplace hasta la membresia encontrada en caso de que haya un lista larga.
             cargarFormulario(encontrada);
@@ -454,9 +432,92 @@ public class MembresiaController {
         }
     }
 
+    @FXML
+    public void limpiarFormulario() {
+        textFieldRut.clear();
+        textFieldNombre.clear();
+        textFieldApellido.clear();
+        textFieldTelefono.clear();
+
+        textFieldCodigo.clear();
+        datePickerFechaInicio.setValue(null);
+        comboBoxTipoPlan.getSelectionModel().clearSelection();
+        spinnerDuracion.getValueFactory().setValue(1);
+        comboBoxEstado.getSelectionModel().clearSelection();
+
+        textFieldDiasAsistencia.clear();
+        comboBoxHorario.getSelectionModel().clearSelection();
+        textFieldClasesGrupales.clear();
+        checkBoxEntrenadorPersonal.setSelected(false);
+        textFieldCodigo.setDisable(false);
+        textFieldRut.setDisable(false);
+
+        deshabilitarCamposEspeciales();
+        buttonAgendar.setDisable(false);
+        buttonModificar.setDisable(true);
+        tableViewmembresias.getSelectionModel().clearSelection();
+        labelMensaje.setText("");
+        textFieldRut.requestFocus(); //Este comando sirve para que el usuario pueda escribir ahí en el texfield de rut sin hacer clic.
+    }
+
+    @FXML
+    private boolean validarCampos() {
+        if (textFieldRut.getText().isBlank()) {
+            labelMensaje.setText("Ingrese el RUT.");
+            return false;
+        }
+        if (textFieldNombre.getText().isBlank()) {
+            labelMensaje.setText("Ingrese el nombre.");
+            return false;
+        }
+        if (textFieldApellido.getText().isBlank()) {
+            labelMensaje.setText("Ingrese el apellido.");
+            return false;
+        }
+        if (textFieldTelefono.getText().isBlank()) {
+            labelMensaje.setText("Ingrese el teléfono.");
+            return false;
+        }
+        if (textFieldCodigo.getText().isBlank()) {
+            labelMensaje.setText("Ingrese el código de la membresía.");
+            return false;
+        }
+        if (datePickerFechaInicio.getValue() == null) {
+            labelMensaje.setText("Seleccione la fecha de inicio.");
+            return false;
+        }
+        if (comboBoxTipoPlan.getValue() == null) {
+            labelMensaje.setText("Seleccione el tipo de plan.");
+            return false;
+        }
+        if (comboBoxEstado.getValue() == null) {
+            labelMensaje.setText("Seleccione el estado.");
+            return false;
+        }
+        if ("BASICA".equals(comboBoxTipoPlan.getValue())) {
+            if (textFieldDiasAsistencia.getText().isBlank()) {
+                labelMensaje.setText("Ingrese los días de asistencia por semana.");
+                return false;
+            }
+            if (comboBoxHorario.getValue() == null) {
+                labelMensaje.setText("Seleccione el horario de acceso.");
+                return false;
+            }
+        } else if ("PREMIUM".equals(comboBoxTipoPlan.getValue())) {
+            if (textFieldClasesGrupales.getText().isBlank()) {
+                labelMensaje.setText("Ingrese las clases grupales por semana.");
+                return false;
+            }
+        }
+        return true;
+    }
+
+
 
     @FXML
     protected void listarTodo() {
+        comboBoxFiltroTipo.setValue("Todos");
+        textFieldNombre.clear();
         cargarTabla();
     }
 
@@ -464,7 +525,5 @@ public class MembresiaController {
     protected void limpiar() {
         limpiarFormulario();
     }
-
-
 
 }
